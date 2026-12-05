@@ -134,6 +134,37 @@ The investigation identified one logoff event. The event recorded the end of a l
 
 ![Logoff Event Details](screenshots/logoff-event-details.png)
 
+## Exercise 5: Windows User Account Creation Monitoring
+
+I used Splunk to investigate Windows user account creation activities using Event ID 4720.
+
+**Search Query:**
+`index=* EventCode=4720`
+
+**Findings:**
+- Total user account creation events found: 1.
+- Event ID: 4720 (A user account was created).
+- New Account: WDAGUtilityAccount.
+- Account Domain: MINWINPC.
+- Subject Account: MINWINPC$.
+- Computer Name: WIN-PD1LKQ4DV9D.
+- Event Status: Audit Success.
+- The newly created account was disabled.
+
+**Analysis:**
+
+The investigation identified a Windows account creation event involving WDAGUtilityAccount, a Windows-managed account associated with Windows Defender Application Guard. The event recorded the Local System security identifier as the subject and indicated that the new account was disabled. This exercise helped me understand how to monitor account creation activities using Windows Security Event Logs and Splunk.
+
+**Screenshots:**
+
+### User Account Creation Search Results
+
+![User Creation Results](screenshots/user-creation-results.png)
+
+### User Account Creation Event Details
+
+![User Creation Details](screenshots/user-creation-details.png)
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
