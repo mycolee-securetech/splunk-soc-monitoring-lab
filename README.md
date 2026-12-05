@@ -106,6 +106,34 @@ The investigation identified two failed login events. Both events recorded the f
 
 ![Failed Login Details](screenshots/failed-login-details.png)
 
+## Exercise 4: Windows Logoff Event Investigation
+
+I used Splunk to investigate Windows logoff activities using Event ID 4634.
+
+**Search Query:**
+`index=* EventCode=4634`
+
+**Findings:**
+- Total logoff events found: 1.
+- Event ID: 4634 (Logoff).
+- Account Name: UMFD-0.
+- Logon Type: 2 (Interactive Logon).
+- Computer Name: WIN-PD1LKQ4DV9D.
+
+**Analysis:**
+
+The investigation identified one logoff event. The event recorded the end of a logon session associated with UMFD-0. This exercise helped me understand how Windows records session termination and how Splunk can be used to monitor user session activities.
+
+**Screenshots:**
+
+### Logoff Events Search Results
+
+![Logoff Events Results](screenshots/logoff-events-results.png)
+
+### Logoff Event Details
+
+![Logoff Event Details](screenshots/logoff-event-details.png)
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
