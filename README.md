@@ -237,6 +237,38 @@ This exercise demonstrates how a SOC Analyst can monitor account lockouts and in
 
 ![Account Lockout Event Details](screenshots/account-lockout-event-details.png)
 
+## Exercise 8: Windows Password Reset Investigation
+
+### Objective
+Investigate Windows Security Event ID 4724 to identify password reset activity and determine which account performed the reset and which account was affected.
+
+### Splunk Search Query
+```spl
+index=* EventCode=4724
+```
+
+### Findings
+- Total events found: 2
+- Event ID: 4724
+- Subject account: Administrator
+- Target account: SOC-TestUser
+- Computer name: WIN-PD1LKQ4DV9D
+- Account domain: WIN-PD1LKQ4DV9D
+- Audit result: Audit Success
+
+### Analysis
+The investigation identified a password reset event involving the SOC-TestUser account.
+
+The Administrator account performed the reset through Windows Computer Management. Event ID 4724 records an attempt to reset another account's password.
+
+This activity was expected in the lab because I deliberately reset the password of my dedicated test account. Monitoring these events helps SOC Analysts identify and investigate unexpected password reset activity.
+
+### Screenshots
+
+![Password Reset Search Results](screenshots/password-reset-results.png)
+
+![Password Reset Event Details](screenshots/password-reset-event-details.png)
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
