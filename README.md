@@ -197,6 +197,46 @@ This activity can occur during legitimate Windows operations, such as scheduled 
 
 ![Explicit Credentials Event Details](screenshots/explicit-credentials-event-details.png)
 
+## Exercise 7: Windows Account Lockout Investigation
+
+### Objective
+Investigate Windows Security Event ID 4740 to identify accounts that have been locked out after repeated unsuccessful login attempts.
+
+### Account Lockout Policy
+For this controlled lab exercise, I configured the following policy:
+
+- Account lockout threshold: 3 invalid logon attempts.
+- Account lockout duration: 30 minutes.
+- Test account: SOC-TestUser.
+
+### Splunk Search Query
+```spl
+index=* EventCode=4740
+```
+
+### Findings
+- Total events found: 1
+- Event ID: 4740
+- Locked account: SOC-TestUser
+- Computer name: WIN-PD1LKQ4DV9D
+- Caller computer name: WIN-PD1LKQ4DV9D
+- Account domain: WORKGROUP
+- Audit result: Audit Success
+- Account SID: S-1-5-21-507547787-3138642509-1264365116-1001
+
+### Analysis
+The investigation confirmed that Windows recorded an account lockout event for SOC-TestUser after repeated unsuccessful login attempts.
+
+Event ID 4740 helped identify the affected account and the computer associated with the lockout.
+
+This exercise demonstrates how a SOC Analyst can monitor account lockouts and investigate possible repeated failed login attempts.
+
+### Screenshots
+
+![Account Lockout Search Results](screenshots/account-lockout-results.png)
+
+![Account Lockout Event Details](screenshots/account-lockout-event-details.png)
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
