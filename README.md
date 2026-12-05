@@ -44,7 +44,11 @@ Initial searches returned 325 successful logon events and 2 failed logon events.
 
 ## Screenshots
 
-Screenshots documenting the practical exercises will be added to the `screenshots` folder as the project progresses.
+### Windows Security Log Configuration
+
+This screenshot shows the Security event log selected in Splunk for collection.
+
+![Windows Security Log Configuration](screenshots/windows-security-log-configuration.png)
 
 ## Learning Outcomes
 
