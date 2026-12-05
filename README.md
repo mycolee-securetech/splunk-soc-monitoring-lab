@@ -50,6 +50,33 @@ This screenshot shows the Security event log selected in Splunk for collection.
 
 ![Windows Security Log Configuration](screenshots/windows-security-log-configuration.png)
 
+### Exercise 2: Successful Login Investigation
+
+I used Splunk to investigate successful Windows login activities using Event ID 4624.
+
+**Search Query:**
+```spl
+index=* EventCode=4624 Logon_Type=2
+```
+
+**Findings:**
+- Total interactive login events found: 31.
+- Event ID: 4624 (Successful Logon).
+- Logon Type: 2 (Interactive Logon).
+- Account identified: Administrator.
+
+This exercise helped me understand how to use Splunk to investigate successful login activities and identify the accounts involved.
+
+**Screenshots:**
+
+**Interactive Login Search Results**
+
+![Interactive Login Results](screenshots/interactive-logins-results.png)
+
+**Interactive Login Event Details**
+
+![Interactive Login Details](screenshots/interactive-logins-details.png)
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
