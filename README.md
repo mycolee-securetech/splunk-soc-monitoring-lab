@@ -77,6 +77,35 @@ This exercise helped me understand how to use Splunk to investigate successful l
 
 ![Interactive Login Details](screenshots/interactive-logins-details.png)
 
+## Exercise 3: Failed Login Investigation
+
+I used Splunk to investigate failed Windows login attempts using Event ID 4625.
+
+**Search Query:**
+`index=* EventCode=4625`
+
+**Findings:**
+- Total failed login events found: 2.
+- Event ID: 4625 (Failed Logon).
+- Account names observed: Administrator and WIN-PD1LKQ4DV9D$.
+- Logon Type: 2 (Interactive Logon).
+- Failure Reason: Unknown user name or bad password.
+- Computer Name: WIN-PD1LKQ4DV9D.
+
+**Analysis:**
+
+The investigation identified two failed login events. Both events recorded the failure reason as an unknown username or incorrect password. This exercise helped me understand how to use Splunk to investigate unsuccessful authentication attempts and examine Windows Security Event Logs.
+
+**Screenshots:**
+
+### Failed Login Search Results
+
+![Failed Login Results](screenshots/failed-login-results.png)
+
+### Failed Login Event Details
+
+![Failed Login Details](screenshots/failed-login-details.png)
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
