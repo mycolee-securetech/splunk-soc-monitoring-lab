@@ -269,6 +269,48 @@ This activity was expected in the lab because I deliberately reset the password 
 
 ![Password Reset Event Details](screenshots/password-reset-event-details.png)
 
+## Exercise 9: Privileged Account Activity Investigation
+
+### Objective
+Investigate Windows Security Event ID 4672 to identify accounts assigned special privileges during logon.
+
+### Splunk Search Query
+```spl
+index=* EventCode=4672
+```
+
+### Findings
+- Total events found: 192
+- Event ID: 4672
+- Account name: SYSTEM
+- Account domain: NT AUTHORITY
+- Computer name: WIN-PD1LKQ4DV9D
+- Security ID: S-1-5-18
+- Logon ID: 0x3E7
+- Audit result: Audit Success
+
+### Privileges Observed
+The inspected event included:
+- SeBackupPrivilege
+- SeRestorePrivilege
+- SeDebugPrivilege
+- SeTakeOwnershipPrivilege
+- SeLoadDriverPrivilege
+- SeSecurityPrivilege
+
+### Analysis
+The investigation identified a privileged logon event associated with the built-in Windows SYSTEM account.
+
+SYSTEM is a highly privileged Windows account used by the operating system to perform system-level operations. The event shows that special privileges were assigned during the logon.
+
+This activity can be expected during normal Windows operations. SOC Analysts should monitor privileged logon events and investigate unexpected accounts or unusual activity.
+
+### Screenshots
+
+![Privileged Logon Search Results](screenshots/privileged-logon-results.png)
+
+![Privileged Logon Event Details](screenshots/privileged-logon-event-details.png)
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
