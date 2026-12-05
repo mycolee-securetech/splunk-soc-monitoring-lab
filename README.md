@@ -165,6 +165,38 @@ The investigation identified a Windows account creation event involving WDAGUtil
 
 ![User Creation Details](screenshots/user-creation-details.png)
 
+## Exercise 6: Explicit Credentials Logon Investigation
+
+### Objective
+Investigate Windows Security Event ID 4648 to understand when a process attempts to log on using explicitly supplied account credentials.
+
+### Splunk Search Query
+```spl
+index=* EventCode=4648
+```
+
+### Findings
+- Total events found: 27
+- Event ID: 4648
+- Subject account: `WIN-PD1LKQ4DV9D$`
+- Account whose credentials were used: `Administrator`
+- Account domain: `WIN-PD1LKQ4DV9D`
+- Target server: `localhost`
+- Process name: `C:\Windows\System32\svchost.exe`
+- Network address: `127.0.0.1`
+- Audit result: Audit Success
+
+### Analysis
+Event ID 4648 records an attempt to log on using explicitly supplied credentials. In the event inspected, the computer account initiated the activity using Administrator credentials, targeting localhost through the Windows `svchost.exe` process.
+
+This activity can occur during legitimate Windows operations, such as scheduled tasks or processes that explicitly use another account's credentials. The event should be investigated in context rather than automatically treated as malicious.
+
+### Screenshots
+
+![Explicit Credentials Search Results](screenshots/explicit-credentials-results.png)
+
+![Explicit Credentials Event Details](screenshots/explicit-credentials-event-details.png)
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
