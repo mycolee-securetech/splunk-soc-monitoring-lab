@@ -311,6 +311,57 @@ This activity can be expected during normal Windows operations. SOC Analysts sho
 
 ![Privileged Logon Event Details](screenshots/privileged-logon-event-details.png)
 
+## Exercise 10: Splunk SOC Monitoring Dashboard
+
+### Objective
+Build a Splunk dashboard to monitor Windows Security events and provide a simple overview of authentication activities and account lockouts.
+
+### Dashboard Panels
+
+The dashboard contains three monitoring panels:
+
+1. **Successful Logins (Event ID 4624):** Monitors successful Windows logon events.
+2. **Failed Logins (Event ID 4625):** Monitors failed Windows logon attempts.
+3. **Account Lockouts (Event ID 4740):** Monitors Windows user account lockout events.
+
+### SPL Queries
+
+**Successful Logins**
+```spl
+index=main sourcetype="WinEventLog:Security" EventCode=4624
+| stats count
+```
+
+**Failed Logins**
+```spl
+index=main sourcetype="WinEventLog:Security" EventCode=4625
+| stats count
+```
+
+**Account Lockouts**
+```spl
+index=main sourcetype="WinEventLog:Security" EventCode=4740
+| stats count
+```
+
+### Screenshots
+
+**SOC Dashboard Overview**
+
+![SOC Dashboard Overview](screenshots/soc-dashboard-overview.png)
+
+**Account Lockout SPL Query**
+
+![Account Lockout SPL Query](screenshots/account-lockout-spl-query.png)
+
+### Learning Outcomes
+
+- Created a SOC monitoring dashboard using Splunk Dashboard Studio.
+- Built searches using Splunk Search Processing Language (SPL).
+- Monitored successful and failed logins.
+- Monitored Windows account lockout events.
+- Learned how to use Windows Security logs for basic security monitoring.
+
 ## Learning Outcomes
 
 Through this project, I am developing practical skills in:
